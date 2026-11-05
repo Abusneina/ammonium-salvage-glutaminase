@@ -2,8 +2,8 @@ import json, numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from scipy.stats import spearmanr
-CR,PU,BK,GR,LG='#AD002A','#925E9F','#000000','#000000','#BFBFBF'
-TINT={0.3:'#F7E1E5',0.2:'#EFC3CC',0.1:'#E5A2B0'}
+CR,PU,BK,GR,LG='#E4003A','#6A1B9A','#000000','#000000','#BFBFBF'
+TINT={0.3:'#EEEEEE',0.2:'#D9D9D9',0.1:'#BDBDBD'}
 plt.rcParams.update({'font.family':['Arial','Liberation Sans','DejaVu Sans'],'font.size':8,'axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':0.8,'text.color':BK,'axes.labelcolor':BK,'xtick.color':BK,'ytick.color':BK})
 def save(fig,n): fig.savefig(f'fig/Fig{n}.png',dpi=220,bbox_inches='tight'); plt.close(fig)
 SA=json.load(open('stageA/stageA_tables.json'))
