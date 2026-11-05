@@ -2,9 +2,9 @@ import json, numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from scipy.stats import spearmanr
-CR,PU,BK,GR,LG='#AD002A','#925E9F','#1B1919','#6B6B6B','#ADB6B6'
+CR,PU,BK,GR,LG='#AD002A','#925E9F','#000000','#000000','#BFBFBF'
 TINT={0.3:'#F7E1E5',0.2:'#EFC3CC',0.1:'#E5A2B0'}
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':0.6,'text.color':BK,'axes.labelcolor':BK,'xtick.color':BK,'ytick.color':BK})
+plt.rcParams.update({'font.family':['Arial','Liberation Sans','DejaVu Sans'],'font.size':8,'axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':0.8,'text.color':BK,'axes.labelcolor':BK,'xtick.color':BK,'ytick.color':BK})
 def save(fig,n): fig.savefig(f'fig/Fig{n}.png',dpi=220,bbox_inches='tight'); plt.close(fig)
 SA=json.load(open('stageA/stageA_tables.json'))
 V=pd.read_csv('out_H2/H2_results.csv').set_index('quantity').value
@@ -17,7 +17,7 @@ a.bar(x-w/2,[SA['info'][k]['eta_sample'] for k,_ in studies],w,color=CR,label='S
 a.bar(x+w/2,[SA['info'][k]['eta_state'] for k,_ in studies],w,color=PU,label='Consensus state')
 a.set_xticks(x); a.set_xticklabels([f"{n}\n({'D' if i%2==0 else 'V'})" for i,(k,n) in enumerate(studies)],fontsize=7)
 a.set_ylabel('Share of index variance (η²)'); a.legend(frameon=False,fontsize=7)
-a.set_title('a  Index variance explained',loc='left',fontsize=8.5,fontweight='bold')
+a.set_title('A  Index variance explained',loc='left',fontsize=8.5,fontweight='bold')
 c=ax[1]; t=['Lung','Breast','Pancreas']; x=np.arange(3)
 fs=[SA['pairs'][k]['n_states_recovered']/SA['pairs'][k]['n_disc_states'] for k in t]
 fm=[SA['pairs'][k]['n_mps_recovered']/SA['pairs'][k]['n_disc_mps'] for k in t]
@@ -26,7 +26,7 @@ for i,k in enumerate(t):
     p=SA['pairs'][k]; c.text(i-w/2,fs[i]+0.02,f"{p['n_states_recovered']}/{p['n_disc_states']}",ha='center',fontsize=6.5)
     c.text(i+w/2,fm[i]+0.02,f"{p['n_mps_recovered']}/{p['n_disc_mps']}",ha='center',fontsize=6.5)
 c.set_xticks(x); c.set_xticklabels(t); c.set_ylim(0,0.75); c.set_ylabel('Fraction recovered in held-out study'); c.legend(frameon=False,fontsize=7)
-c.set_title('b  Recovery',loc='left',fontsize=8.5,fontweight='bold')
+c.set_title('B  Recovery',loc='left',fontsize=8.5,fontweight='bold')
 save(fig,1)
 # ---- Fig2 recovered pairs
 fig,ax=plt.subplots(1,2,figsize=(7.2,3.4),gridspec_kw={'wspace':0.3})
@@ -36,7 +36,7 @@ for a,(tn,col,key) in zip(ax,[('Lung',CR,'lung'),('Breast',PU,'breast')]):
     a.axhline(0,color=LG,lw=0.6); a.axvline(0,color=LG,lw=0.6)
     a.scatter(x,y,s=[12+np.sqrt(s['disc_n'])*0.9 for s in st],color=col,alpha=0.85,edgecolor='white',lw=0.5)
     for s,xx,yy in zip(st,x,y): a.annotate(f"{s['disc_state']}→{s['best_val_state']}",(xx,yy),xytext=(4,4),textcoords='offset points',fontsize=6.5,color=BK)
-    rho=spearmanr(x,y)[0]; a.set_title(f"{'a' if tn=='Lung' else 'b'}  {tn} ({len(st)} recovered pairs, ρ = {rho:.2f})",loc='left',fontsize=8.5,fontweight='bold')
+    rho=spearmanr(x,y)[0]; a.set_title(f"{'A' if tn=='Lung' else 'B'}  {tn} ({len(st)} recovered pairs, ρ = {rho:.2f})",loc='left',fontsize=8.5,fontweight='bold')
     a.set_xlabel('Index of discovery state'); a.set_ylabel('Index of matched validation state')
 save(fig,2)
 # ---- Fig3 H2 forest + equivalence
@@ -47,10 +47,10 @@ a.axvline(0,color=GR,lw=0.6)
 a.errorbar(pl.beta,y,xerr=1.96*pl.se,fmt='o',color=CR,ecolor=CR,ms=3.5,elinewidth=0.9,capsize=0)
 a.set_yticks(y); a.set_yticklabels([f"{r.Lineage} (n={r.n})" for r in pl.itertuples()],fontsize=7)
 a.errorbar([b],[0.2],xerr=[[1.96*se],[1.96*se]],fmt='D',color=PU,ms=5,elinewidth=1.6,capsize=3)
-a.text(b,-0.6,f"Pooled {b:.3f}\n(95% CI {b-1.96*se:.3f} to {b+1.96*se:.3f})",ha='center',va='top',fontsize=7,color=PU)
+a.text(b,-0.6,f"Pooled {b:.3f}\n(95% CI {b-1.96*se:.3f} to {b+1.96*se:.3f})",ha='center',va='top',fontsize=7,color=BK,fontweight='bold',bbox=dict(fc='white',ec='none',pad=1.5))
 a.set_xlim(-2.6,3.0); a.set_ylim(-2.4,len(pl)+0.8)
 a.set_xlabel('Slope of CB-839 log fold change per SD of index\n(positive = weaker response)')
-a.set_title('a  Lineage-specific slopes',loc='left',fontsize=8.5,fontweight='bold')
+a.set_title('A  Lineage-specific slopes',loc='left',fontsize=8.5,fontweight='bold')
 c=ax[1]; ci90=(b-1.645*se,b+1.645*se)
 for m in (0.3,0.2,0.1): c.axvspan(-m*sd,m*sd,color=TINT[m],lw=0)
 c.axvline(0,color=GR,lw=0.6)
@@ -58,7 +58,7 @@ c.errorbar([b],[0],xerr=[[b-ci90[0]],[ci90[1]-b]],fmt='s',color=CR,ms=5,elinewid
 for (m,p),yy in zip([(0.1,0.343),(0.2,0.065),(0.3,0.004)],[0.95,0.75,0.55]): c.text(m*sd+0.005,yy,f"±{m} SD, p = {p:.3f}",ha='left',va='center',fontsize=6.5,color=GR)
 c.set_ylim(-0.6,1.1); c.set_yticks([]); c.set_xlim(-0.32,0.5)
 c.set_xlabel('Random-effects slope, 90% CI\n(log2 fold-change units per SD of index)')
-c.set_title('b  Post hoc equivalence margins',loc='left',fontsize=8.5,fontweight='bold'); c.spines['left'].set_visible(False)
+c.set_title('B  Post hoc equivalence margins',loc='left',fontsize=8.5,fontweight='bold'); c.spines['left'].set_visible(False)
 save(fig,3)
 # ---- Fig4 replication
 R=pd.read_csv('repl/gdsc_replication_results.csv',index_col=0,header=None); g=lambda r,k: float(R.loc[k,r])
