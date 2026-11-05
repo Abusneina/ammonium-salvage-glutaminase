@@ -160,3 +160,20 @@ a.set_xscale('log'); a.minorticks_off(); a.set_xticks([0.5,0.75,1,1.5,2.5]); a.s
 a.set_xlabel('Hazard ratio per SD of index (95% CI)'); a.set_ylim(-0.3,len(e)+2)
 save(fig,8)
 
+# ---- Fig9 Stage B
+L=pd.read_csv('stageB/stageB_line_index.csv').dropna(subset=['bulk_index']); C=pd.read_csv('stageB/stageB_concordance.csv')
+TC={'LUNG':CR,'BREAST':PU,'PANCREAS':BK}
+fig=plt.figure(figsize=(7.2,3.3)); gs=fig.add_gridspec(1,2,width_ratios=[1,1.05],wspace=0.5)
+a=fig.add_subplot(gs[0]); a.set_title('A')
+for t,c in TC.items():
+    d=L[L.tissue==t]; a.scatter(d.bulk_index,d.sc_index,s=20,facecolor=mcol.to_rgba(c,0.35),edgecolor=c,linewidth=1.3,label=t.capitalize(),zorder=3)
+rho=spearmanr(L.bulk_index,L.sc_index)[0]
+a.set_xlabel('Bulk index (z)'); a.set_ylabel('Single-cell index (mean)'); a.text(0.04,0.95,f'Spearman ρ = {rho:.2f}\nn = {len(L)} lines',transform=a.transAxes,va='top',fontsize=7.5)
+a.legend(frameon=False,fontsize=7,loc='lower right',handletextpad=0.2)
+b=fig.add_subplot(gs[1]); b.set_title('B'); b.axhline(0,color=GR,lw=0.6)
+Cv=C.dropna(subset=['spearman']).copy(); Cv['tissue']=pd.Categorical(Cv.tissue,['LUNG','BREAST','PANCREAS']); Cv=Cv.sort_values(['tissue','spearman'])
+for i,(r) in enumerate(Cv.itertuples()):
+    b.scatter(i,r.spearman,s=28,facecolor=mcol.to_rgba(TC[r.tissue],0.35),edgecolor=TC[r.tissue],linewidth=1.3,zorder=3)
+b.set_xticks(range(len(Cv))); b.set_xticklabels([f'{r.disc_state}→{r.val_state}' for r in Cv.itertuples()],rotation=60,ha='right',fontsize=6.5)
+b.set_ylabel('Spearman ρ of state shares\n(discovery vs validation)'); b.set_ylim(-0.3,1.1)
+save(fig,9)

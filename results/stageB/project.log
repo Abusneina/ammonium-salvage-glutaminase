@@ -1,0 +1,39 @@
+outA_chan cells 50999 labeled 50999 genes with signal 1705 of 1740
+  PCA total variance 614.4603751638083 first PC share 0.07654449550030983
+outA_xing cells 9237 labeled 9237 genes with signal 1678 of 1740
+  PCA total variance 506.09819950018914 first PC share 0.07232368972058997
+LUNG done
+outA_pal cells 59367 labeled 59367 genes with signal 1716 of 1740
+  PCA total variance 492.87709385892305 first PC share 0.06580466377499827
+outA_bassez cells 65882 labeled 65882 genes with signal 1693 of 1740
+  PCA total variance 490.71811587077025 first PC share 0.057759615633515435
+BREAST done
+outA_hwang cells 64483 labeled 63797 genes with signal 1707 of 1740
+  PCA total variance 321.030517578125 first PC share 0.035674870014190674
+outA_steele cells 7874 labeled 7034 genes with signal 1731 of 1740
+  PCA total variance 609.7291868628157 first PC share 0.055761040388115954
+PANCREAS done
+                    sum  count
+tissue   reference            
+BREAST   disc        15     15
+         val         15     15
+LUNG     disc        37     37
+         val         37     37
+PANCREAS disc        11     11
+         val         11     11
+      tissue  disc_state  val_state  n_lines  mean_share_disc  mean_share_val  spearman
+0       LUNG           1          1       37         0.262816        0.124422  0.357062
+1       LUNG           4          4       37         0.018131        0.049126 -0.003499
+2       LUNG           5          7       37         0.175071        0.755309  0.111731
+3       LUNG           6          7       37         0.095117        0.755309  0.229625
+4       LUNG           9          1       37         0.008234        0.124422  0.309562
+5       LUNG          12         11       37         0.000000        0.000000       NaN
+6     BREAST           0         13       15         0.043027        0.010750  0.565267
+7     BREAST           1          4       15         0.015993        0.262480  0.440648
+8     BREAST           3         11       15         0.650706        0.704233  0.757143
+9     BREAST           4         11       15         0.027116        0.704233  0.614188
+10    BREAST           7          0       15         0.000000        0.000000       NaN
+11    BREAST          11          7       15         0.000000        0.000000       NaN
+12    BREAST          12          9       15         0.006015        0.000251  1.000000
+13  PANCREAS           3          3       11         1.000000        0.062117       NaN
+14  PANCREAS           8          1       11         0.000000        0.000359       NaN
