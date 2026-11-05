@@ -13,7 +13,7 @@ Author: Abdelmuhsen M. Abusneina, PhD, University of Benghazi (ORCID 0000-0001-9
 - `code/replication` GDSC2 replication of H2 (Amendment 1.7).
 - `code/figures`   figure script.
 - `results/`       output tables and summaries used in the manuscript.
-- `figures/`       Figures 1 to 4 (PNG).
+- `figures/`       Figures 1 to 8 (PNG).
 
 ## Data (not included)
 All inputs are public and must be downloaded from the original sources:
