@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from scipy.stats import spearmanr
 CR,PU,BK,GR,LG='#E4003A','#6A1B9A','#000000','#000000','#BFBFBF'
 TINT={0.3:'#EEEEEE',0.2:'#D9D9D9',0.1:'#BDBDBD'}
-plt.rcParams.update({'font.family':['Arial','Liberation Sans','DejaVu Sans'],'font.size':8,'axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':0.8,'text.color':BK,'axes.labelcolor':BK,'xtick.color':BK,'ytick.color':BK})
+plt.rcParams.update({'font.family':['Arial','Liberation Sans','DejaVu Sans'],'font.size':8.5,'font.weight':'bold','axes.labelweight':'bold','axes.titleweight':'bold','axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':1.5,'xtick.major.width':1.5,'ytick.major.width':1.5,'xtick.major.size':4,'ytick.major.size':4,'axes.labelpad':4,'lines.linewidth':1.6,'text.color':BK,'axes.labelcolor':BK,'xtick.color':BK,'ytick.color':BK})
 import matplotlib.axes as mxa, re
 _st=mxa.Axes.set_title
 def _set_title(self,label,*a,**k):
@@ -15,6 +15,29 @@ def _set_title(self,label,*a,**k):
         return _st(self,m.group(2),*a,**k)
     return _st(self,label,*a,**k)
 mxa.Axes.set_title=_set_title
+
+import matplotlib.colors as mcol
+_bar=mxa.Axes.bar
+def _obar(self,x,height,width=0.8,*a,**k):
+    col=k.pop('color',None)
+    cols=col if isinstance(col,(list,tuple,np.ndarray)) else None
+    if col is not None:
+        base=cols if cols is not None else [col]*len(np.atleast_1d(x))
+        k['facecolor']=[mcol.to_rgba(c,0.18) for c in base]; k['edgecolor']=list(base); k['linewidth']=1.8
+    return _bar(self,x,height,width,*a,**k)
+mxa.Axes.bar=_obar
+_eb=mxa.Axes.errorbar
+def _errorbar(self,*a,**k):
+    k['elinewidth']=max(k.get('elinewidth',1.6),1.8)
+    if k.get('fmt')!='none': k['capsize']=max(k.get('capsize',0),3); k['capthick']=1.8; k['ms']=max(k.get('ms',5),6)
+    return _eb(self,*a,**k)
+mxa.Axes.errorbar=_errorbar
+rngj=np.random.default_rng(7)
+def dots(a,x,vals,col,w=0.14,s=14):
+    a.scatter(x+rngj.uniform(-w,w,len(vals)),vals,s=s,color=col,edgecolor='white',lw=0.4,zorder=4)
+def bracket(a,x1,x2,y,txt,h=0.02):
+    yl=a.get_ylim(); d=(yl[1]-yl[0])*h
+    a.plot([x1,x1,x2,x2],[y,y+d,y+d,y],color=BK,lw=1.4,clip_on=False); a.text((x1+x2)/2,y+d*1.2,txt,ha='center',va='bottom',fontsize=9)
 def save(fig,n): fig.savefig(f'fig/Fig{n}.png',dpi=220,bbox_inches='tight'); plt.close(fig)
 SA=json.load(open('stageA/stageA_tables.json'))
 V=pd.read_csv('out_H2/H2_results.csv').set_index('quantity').value
@@ -51,7 +74,11 @@ for a,(tn,col,key) in zip(ax,[('Lung',CR,'lung'),('Breast',PU,'breast')]):
 save(fig,2)
 # ---- Fig3 H2 forest + equivalence
 pl=pd.read_csv('out_H2/H2_per_lineage.csv').sort_values('beta')
-fig,ax=plt.subplots(1,2,figsize=(7.2,3.9),gridspec_kw={'width_ratios':[1.35,1],'wspace':0.45})
+fig=plt.figure(figsize=(8.2,6.6)); gs=fig.add_gridspec(2,2,width_ratios=[1,1.35],wspace=0.95,hspace=0.6); ax=[fig.add_subplot(gs[:,1]),fig.add_subplot(gs[1,0])]; ax0=[fig.add_subplot(gs[0,0])]
+H=pd.read_csv('out_H2/H2_analysis_set.csv'); H['xc']=H.salvage_index-H.groupby('Lineage').salvage_index.transform('mean'); H['yc']=H.lfc-H.groupby('Lineage').lfc.transform('mean')
+s0=ax0[0]; s0.scatter(H.xc,H.yc,s=11,color=CR,alpha=0.55,edgecolor='none'); xx=np.linspace(H.xc.min(),H.xc.max(),10); sl=np.polyfit(H.xc,H.yc,1); s0.plot(xx,np.polyval(sl,xx),color=BK,lw=2)
+s0.set_xlabel('Salvage index\n(centered within lineage)'); s0.set_ylabel('CB-839 log fold change\n(centered within lineage)'); s0.set_title('A  358 cell lines',fontsize=9)
+s0.text(0.04,0.96,f'Centered slope {sl[0]:.3f}',transform=s0.transAxes,va='top',fontsize=7)
 a=ax[0]; y=np.arange(len(pl))+1
 a.axvline(0,color=GR,lw=0.6)
 a.errorbar(pl.beta,y,xerr=1.96*pl.se,fmt='o',color=CR,ecolor=CR,ms=3.5,elinewidth=0.9,capsize=0)
@@ -60,7 +87,7 @@ a.errorbar([b],[0.2],xerr=[[1.96*se],[1.96*se]],fmt='D',color=PU,ms=5,elinewidth
 a.text(b,-0.6,f"Pooled {b:.3f}\n(95% CI {b-1.96*se:.3f} to {b+1.96*se:.3f})",ha='center',va='top',fontsize=7,color=BK,fontweight='bold',bbox=dict(fc='white',ec='none',pad=1.5))
 a.set_xlim(-2.6,3.0); a.set_ylim(-2.4,len(pl)+0.8)
 a.set_xlabel('Slope of CB-839 log fold change per SD of index\n(positive = weaker response)')
-a.set_title('A  Lineage-specific slopes',loc='left',fontsize=8.5,fontweight='bold')
+a.set_title('B  Lineage-specific slopes',loc='left',fontsize=8.5,fontweight='bold')
 c=ax[1]; ci90=(b-1.645*se,b+1.645*se)
 for m in (0.3,0.2,0.1): c.axvspan(-m*sd,m*sd,color=TINT[m],lw=0)
 c.axvline(0,color=GR,lw=0.6)
@@ -68,7 +95,7 @@ c.errorbar([b],[0],xerr=[[b-ci90[0]],[ci90[1]-b]],fmt='s',color=CR,ms=5,elinewid
 for (m,p),yy in zip([(0.1,0.343),(0.2,0.065),(0.3,0.004)],[0.95,0.75,0.55]): c.text(m*sd+0.005,yy,f"±{m} SD, p = {p:.3f}",ha='left',va='center',fontsize=6.5,color=GR)
 c.set_ylim(-0.6,1.1); c.set_yticks([]); c.set_xlim(-0.32,0.5)
 c.set_xlabel('Random-effects slope, 90% CI\n(log2 fold-change units per SD of index)')
-c.set_title('B  Post hoc equivalence margins',loc='left',fontsize=8.5,fontweight='bold'); c.spines['left'].set_visible(False)
+c.set_title('C  Post hoc equivalence margins',loc='left',fontsize=8.5,fontweight='bold'); c.spines['left'].set_visible(False)
 save(fig,3)
 # ---- Fig4 replication
 R=pd.read_csv('repl/gdsc_replication_results.csv',index_col=0,header=None); g=lambda r,k: float(R.loc[k,r])
@@ -133,31 +160,3 @@ a.set_xscale('log'); a.minorticks_off(); a.set_xticks([0.5,0.75,1,1.5,2.5]); a.s
 a.set_xlabel('Hazard ratio per SD of index (95% CI)'); a.set_ylim(-0.3,len(e)+2)
 save(fig,8)
 
-# ---- Graphical abstract
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
-fig=plt.figure(figsize=(7.4,4.0)); ax=fig.add_axes([0,0,1,1]); ax.set_xlim(0,100); ax.set_ylim(0,54); ax.axis('off')
-ax.add_patch(Rectangle((0.5,0.5),99,53,fill=False,ec=BK,lw=1.2))
-def box(x,y,w,h,fc,ec=BK,lw=1.0):
-    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.2,rounding_size=1.2',fc=fc,ec=ec,lw=lw))
-def arr(x1,y1,x2,y2):
-    ax.add_patch(FancyArrowPatch((x1,y1),(x2,y2),arrowstyle='-|>',mutation_scale=14,lw=1.6,color=BK))
-ax.text(50,50,'Pre-registered test of ammonium salvage as a marker of glutaminase inhibitor response',ha='center',va='center',fontsize=9.5,fontweight='bold')
-box(3,10,28,33,'#FFFFFF')
-ax.text(17,40,'Ammonium salvage index',ha='center',fontsize=8.5,fontweight='bold')
-box(5,27,11,9,CR,CR); ax.text(10.5,31.5,'Salvage\nGLUL, GLUD1,\nCPS1, RHBG',ha='center',va='center',fontsize=5.8,color='white',fontweight='bold')
-box(18,27,11,9,PU,PU); ax.text(23.5,31.5,'Production\nGLS, GOT2,\nSLC1A5',ha='center',va='center',fontsize=5.8,color='white',fontweight='bold')
-ax.text(17,21,'salvage minus production,\nstandardized expression',ha='center',va='center',fontsize=6.8)
-ax.text(17,14,'DepMap 26Q3 RNA-seq',ha='center',va='center',fontsize=6.8,fontweight='bold')
-arr(32,26,38,26)
-box(38,10,26,33,'#FFFFFF')
-ax.text(51,40,'CB-839 response',ha='center',fontsize=8.5,fontweight='bold')
-ax.text(51,32,'PRISM: 358 lines,\n14 lineages',ha='center',va='center',fontsize=7.2)
-ax.text(51,24.5,'GDSC2 replication:\n303 lines',ha='center',va='center',fontsize=7.2)
-ax.text(51,16,'lineage, growth and\nmedium adjusted',ha='center',va='center',fontsize=6.8)
-arr(65,26,71,26)
-box(71,10,26,33,'#EEEEEE')
-ax.text(84,40,'Findings',ha='center',fontsize=8.5,fontweight='bold')
-for k,(t,c) in enumerate([('No association (slope 0.053)',CR),('Effects above 0.3 SD excluded',BK),('No gain over GLUL alone',BK),('Null replicated in GDSC2',BK),('Small lineage structure (H4)',BK)]):
-    ax.text(73,35-k*4.6,t,ha='left',va='center',fontsize=6.6,color=c,fontweight='bold' if k==0 else 'normal')
-ax.text(50,5,'Conclusion: transcriptional salvage capacity does not predict response to glutaminase blockade',ha='center',va='center',fontsize=7.8,fontweight='bold',color=PU)
-fig.savefig('fig/GA.png',dpi=220); plt.close(fig)
