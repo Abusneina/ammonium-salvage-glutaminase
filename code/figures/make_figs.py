@@ -5,6 +5,16 @@ from scipy.stats import spearmanr
 CR,PU,BK,GR,LG='#E4003A','#6A1B9A','#000000','#000000','#BFBFBF'
 TINT={0.3:'#EEEEEE',0.2:'#D9D9D9',0.1:'#BDBDBD'}
 plt.rcParams.update({'font.family':['Arial','Liberation Sans','DejaVu Sans'],'font.size':8,'axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':0.8,'text.color':BK,'axes.labelcolor':BK,'xtick.color':BK,'ytick.color':BK})
+import matplotlib.axes as mxa, re
+_st=mxa.Axes.set_title
+def _set_title(self,label,*a,**k):
+    m=re.match(r'^([A-H])  (.*)$',label,re.S)
+    if m:
+        k.pop('loc',None); k['fontweight']='bold'; k['fontsize']=9
+        self.annotate(m.group(1),xy=(0,1),xycoords='axes fraction',xytext=(-40,18),textcoords='offset points',fontsize=13,fontweight='bold',ha='left',va='bottom',annotation_clip=False)
+        return _st(self,m.group(2),*a,**k)
+    return _st(self,label,*a,**k)
+mxa.Axes.set_title=_set_title
 def save(fig,n): fig.savefig(f'fig/Fig{n}.png',dpi=220,bbox_inches='tight'); plt.close(fig)
 SA=json.load(open('stageA/stageA_tables.json'))
 V=pd.read_csv('out_H2/H2_results.csv').set_index('quantity').value
@@ -122,3 +132,32 @@ a.errorbar([P.HR],[0.5],xerr=[[P.HR-P.HR_lo],[P.HR_hi-P.HR]],fmt='D',color=PU,ms
 a.set_xscale('log'); a.minorticks_off(); a.set_xticks([0.5,0.75,1,1.5,2.5]); a.set_xticklabels(['0.5','0.75','1','1.5','2.5'])
 a.set_xlabel('Hazard ratio per SD of index (95% CI)'); a.set_ylim(-0.3,len(e)+2)
 save(fig,8)
+
+# ---- Graphical abstract
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
+fig=plt.figure(figsize=(7.4,4.0)); ax=fig.add_axes([0,0,1,1]); ax.set_xlim(0,100); ax.set_ylim(0,54); ax.axis('off')
+ax.add_patch(Rectangle((0.5,0.5),99,53,fill=False,ec=BK,lw=1.2))
+def box(x,y,w,h,fc,ec=BK,lw=1.0):
+    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.2,rounding_size=1.2',fc=fc,ec=ec,lw=lw))
+def arr(x1,y1,x2,y2):
+    ax.add_patch(FancyArrowPatch((x1,y1),(x2,y2),arrowstyle='-|>',mutation_scale=14,lw=1.6,color=BK))
+ax.text(50,50,'Pre-registered test of ammonium salvage as a marker of glutaminase inhibitor response',ha='center',va='center',fontsize=9.5,fontweight='bold')
+box(3,10,28,33,'#FFFFFF')
+ax.text(17,40,'Ammonium salvage index',ha='center',fontsize=8.5,fontweight='bold')
+box(5,27,11,9,CR,CR); ax.text(10.5,31.5,'Salvage\nGLUL, GLUD1,\nCPS1, RHBG',ha='center',va='center',fontsize=5.8,color='white',fontweight='bold')
+box(18,27,11,9,PU,PU); ax.text(23.5,31.5,'Production\nGLS, GOT2,\nSLC1A5',ha='center',va='center',fontsize=5.8,color='white',fontweight='bold')
+ax.text(17,21,'salvage minus production,\nstandardized expression',ha='center',va='center',fontsize=6.8)
+ax.text(17,14,'DepMap 26Q3 RNA-seq',ha='center',va='center',fontsize=6.8,fontweight='bold')
+arr(32,26,38,26)
+box(38,10,26,33,'#FFFFFF')
+ax.text(51,40,'CB-839 response',ha='center',fontsize=8.5,fontweight='bold')
+ax.text(51,32,'PRISM: 358 lines,\n14 lineages',ha='center',va='center',fontsize=7.2)
+ax.text(51,24.5,'GDSC2 replication:\n303 lines',ha='center',va='center',fontsize=7.2)
+ax.text(51,16,'lineage, growth and\nmedium adjusted',ha='center',va='center',fontsize=6.8)
+arr(65,26,71,26)
+box(71,10,26,33,'#EEEEEE')
+ax.text(84,40,'Findings',ha='center',fontsize=8.5,fontweight='bold')
+for k,(t,c) in enumerate([('No association (slope 0.053)',CR),('Effects above 0.3 SD excluded',BK),('No gain over GLUL alone',BK),('Null replicated in GDSC2',BK),('Small lineage structure (H4)',BK)]):
+    ax.text(73,35-k*4.6,t,ha='left',va='center',fontsize=6.6,color=c,fontweight='bold' if k==0 else 'normal')
+ax.text(50,5,'Conclusion: transcriptional salvage capacity does not predict response to glutaminase blockade',ha='center',va='center',fontsize=7.8,fontweight='bold',color=PU)
+fig.savefig('fig/GA.png',dpi=220); plt.close(fig)
