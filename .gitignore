@@ -1,0 +1,5 @@
+__pycache__/
+*.npz
+*.h5ad
+*.mtx
+*.tar.gz

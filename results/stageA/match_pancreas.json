@@ -1,0 +1,319 @@
+{
+ "meta_programs": [
+  {
+   "disc_mp": 1,
+   "n_tumors": 25,
+   "best_val_mp": 2,
+   "overlap": 11,
+   "p": 5.887525215683041e-18,
+   "recovered": true
+  },
+  {
+   "disc_mp": 2,
+   "n_tumors": 23,
+   "best_val_mp": 9,
+   "overlap": 3,
+   "p": 0.0006117293566885107,
+   "recovered": false
+  },
+  {
+   "disc_mp": 3,
+   "n_tumors": 18,
+   "best_val_mp": 9,
+   "overlap": 9,
+   "p": 5.3682842595040675e-14,
+   "recovered": false
+  },
+  {
+   "disc_mp": 4,
+   "n_tumors": 13,
+   "best_val_mp": 4,
+   "overlap": 4,
+   "p": 2.2468604167051212e-05,
+   "recovered": false
+  },
+  {
+   "disc_mp": 5,
+   "n_tumors": 12,
+   "best_val_mp": 5,
+   "overlap": 4,
+   "p": 2.2468604167051212e-05,
+   "recovered": false
+  },
+  {
+   "disc_mp": 6,
+   "n_tumors": 9,
+   "best_val_mp": 6,
+   "overlap": 2,
+   "p": 0.01204630356870325,
+   "recovered": false
+  },
+  {
+   "disc_mp": 7,
+   "n_tumors": 5,
+   "best_val_mp": 1,
+   "overlap": 4,
+   "p": 2.2468604167051212e-05,
+   "recovered": false
+  },
+  {
+   "disc_mp": 8,
+   "n_tumors": 5,
+   "best_val_mp": 9,
+   "overlap": 2,
+   "p": 0.01204630356870325,
+   "recovered": false
+  },
+  {
+   "disc_mp": 9,
+   "n_tumors": 5,
+   "best_val_mp": 9,
+   "overlap": 2,
+   "p": 0.01204630356870325,
+   "recovered": false
+  },
+  {
+   "disc_mp": 10,
+   "n_tumors": 3,
+   "best_val_mp": 1,
+   "overlap": 1,
+   "p": 0.1539855163195935,
+   "recovered": false
+  },
+  {
+   "disc_mp": 11,
+   "n_tumors": 3,
+   "best_val_mp": 9,
+   "overlap": 2,
+   "p": 0.01204630356870325,
+   "recovered": false
+  },
+  {
+   "disc_mp": 12,
+   "n_tumors": 3,
+   "best_val_mp": 10,
+   "overlap": 3,
+   "p": 0.0006117293566885107,
+   "recovered": false
+  },
+  {
+   "disc_mp": 13,
+   "n_tumors": 3,
+   "best_val_mp": 6,
+   "overlap": 8,
+   "p": 4.091171722587797e-12,
+   "recovered": false
+  },
+  {
+   "disc_mp": 14,
+   "n_tumors": 2,
+   "best_val_mp": 7,
+   "overlap": 3,
+   "p": 0.0006117293566885107,
+   "recovered": false
+  },
+  {
+   "disc_mp": 15,
+   "n_tumors": 2,
+   "best_val_mp": 9,
+   "overlap": 3,
+   "p": 0.0006117293566885107,
+   "recovered": false
+  },
+  {
+   "disc_mp": 16,
+   "n_tumors": 2,
+   "best_val_mp": 10,
+   "overlap": 3,
+   "p": 0.0006117293566885107,
+   "recovered": false
+  },
+  {
+   "disc_mp": 17,
+   "n_tumors": 2,
+   "best_val_mp": 5,
+   "overlap": 3,
+   "p": 0.0006117293566885107,
+   "recovered": false
+  },
+  {
+   "disc_mp": 18,
+   "n_tumors": 2,
+   "best_val_mp": 9,
+   "overlap": 2,
+   "p": 0.01204630356870325,
+   "recovered": false
+  },
+  {
+   "disc_mp": 19,
+   "n_tumors": 2,
+   "best_val_mp": 7,
+   "overlap": 2,
+   "p": 0.01204630356870325,
+   "recovered": false
+  }
+ ],
+ "states": [
+  {
+   "disc_state": 0,
+   "disc_n": 9892,
+   "disc_index": 0.0366982147097587,
+   "best_val_state": 0,
+   "overlap": 3,
+   "p": 0.0006117293566885107,
+   "val_index": 0.2816209197044372,
+   "val_nonpatient_specific": true,
+   "recovered": false
+  },
+  {
+   "disc_state": 1,
+   "disc_n": 9518,
+   "disc_index": 0.0932006612420082,
+   "best_val_state": 0,
+   "overlap": 5,
+   "p": 6.342475795595178e-07,
+   "val_index": 0.2816209197044372,
+   "val_nonpatient_specific": true,
+   "recovered": false
+  },
+  {
+   "disc_state": 2,
+   "disc_n": 8389,
+   "disc_index": -0.0237615909427404,
+   "best_val_state": 6,
+   "overlap": 6,
+   "p": 1.4301272425905837e-08,
+   "val_index": -0.3583326339721679,
+   "val_nonpatient_specific": false,
+   "recovered": false
+  },
+  {
+   "disc_state": 3,
+   "disc_n": 5479,
+   "disc_index": -0.0113154826685786,
+   "best_val_state": 3,
+   "overlap": 19,
+   "p": 4.827420521645325e-36,
+   "val_index": -0.1070548966526985,
+   "val_nonpatient_specific": true,
+   "recovered": true
+  },
+  {
+   "disc_state": 4,
+   "disc_n": 4903,
+   "disc_index": -0.0097992205992341,
+   "best_val_state": 9,
+   "overlap": 5,
+   "p": 6.342475795595178e-07,
+   "val_index": -0.0711375549435615,
+   "val_nonpatient_specific": true,
+   "recovered": false
+  },
+  {
+   "disc_state": 5,
+   "disc_n": 4615,
+   "disc_index": -0.1927506178617477,
+   "best_val_state": 0,
+   "overlap": 1,
+   "p": 0.1539855163195935,
+   "val_index": 0.2816209197044372,
+   "val_nonpatient_specific": true,
+   "recovered": false
+  },
+  {
+   "disc_state": 6,
+   "disc_n": 4230,
+   "disc_index": 0.2358148396015167,
+   "best_val_state": 1,
+   "overlap": 4,
+   "p": 2.2468604167051212e-05,
+   "val_index": 0.3475030064582824,
+   "val_nonpatient_specific": true,
+   "recovered": false
+  },
+  {
+   "disc_state": 7,
+   "disc_n": 4119,
+   "disc_index": 0.1592710167169571,
+   "best_val_state": 5,
+   "overlap": 4,
+   "p": 2.2468604167051212e-05,
+   "val_index": 0.2252377122640609,
+   "val_nonpatient_specific": true,
+   "recovered": false
+  },
+  {
+   "disc_state": 8,
+   "disc_n": 3037,
+   "disc_index": 0.0603583045303821,
+   "best_val_state": 1,
+   "overlap": 10,
+   "p": 6.04311474336433e-16,
+   "val_index": 0.3475030064582824,
+   "val_nonpatient_specific": true,
+   "recovered": true
+  },
+  {
+   "disc_state": 9,
+   "disc_n": 2906,
+   "disc_index": -0.0644581764936447,
+   "best_val_state": 6,
+   "overlap": 2,
+   "p": 0.01204630356870325,
+   "val_index": -0.3583326339721679,
+   "val_nonpatient_specific": false,
+   "recovered": false
+  },
+  {
+   "disc_state": 10,
+   "disc_n": 2771,
+   "disc_index": -0.6267869472503662,
+   "best_val_state": 7,
+   "overlap": 3,
+   "p": 0.0006117293566885107,
+   "val_index": -0.2043063938617706,
+   "val_nonpatient_specific": false,
+   "recovered": false
+  },
+  {
+   "disc_state": 11,
+   "disc_n": 1626,
+   "disc_index": -0.0140976402908563,
+   "best_val_state": 0,
+   "overlap": 9,
+   "p": 5.3682842595040675e-14,
+   "val_index": 0.2816209197044372,
+   "val_nonpatient_specific": true,
+   "recovered": false
+  },
+  {
+   "disc_state": 12,
+   "disc_n": 1367,
+   "disc_index": 0.0564070679247379,
+   "best_val_state": 12,
+   "overlap": 2,
+   "p": 0.01204630356870325,
+   "val_index": 0.1659900099039077,
+   "val_nonpatient_specific": false,
+   "recovered": false
+  },
+  {
+   "disc_state": 13,
+   "disc_n": 945,
+   "disc_index": -0.0191160012036561,
+   "best_val_state": 5,
+   "overlap": 1,
+   "p": 0.1539855163195935,
+   "val_index": 0.2252377122640609,
+   "val_nonpatient_specific": true,
+   "recovered": false
+  }
+ ],
+ "summary": {
+  "n_disc_mps": 19,
+  "n_mps_recovered": 1,
+  "n_disc_states": 14,
+  "n_states_recovered": 2,
+  "index_rank_corr_recovered": null
+ }
+}

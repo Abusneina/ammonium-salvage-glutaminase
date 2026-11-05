@@ -1,0 +1,8 @@
+{
+ "eta2_index_sample": 0.1159324049949646,
+ "eta2_index_state": 0.046319007873535156,
+ "ARI_state_vs_sample": 0.17278872927766592,
+ "consensus": "2000|25|refined|0.5",
+ "mean_ARI": 0.5244419830467779,
+ "grid_mean_ARI": 0.48363743258582864
+}

@@ -1,0 +1,114 @@
+{
+ "info": {
+  "chan": {
+   "cells": 50999,
+   "samples": 24,
+   "programs": 936,
+   "mps": 11,
+   "states": 13,
+   "consensus": "2000|25|leiden|0.5",
+   "mean_ari": 0.6324577919404997,
+   "eta_sample": 0.10551124811172485,
+   "eta_state": 0.019040048122406006,
+   "ari_state_sample": 0.18520561018546583,
+   "patient_specific": 4
+  },
+  "xing": {
+   "cells": 9237,
+   "samples": 23,
+   "programs": 897,
+   "mps": 12,
+   "states": 14,
+   "consensus": "3000|25|leiden|0.8",
+   "mean_ari": 0.5638269485405517,
+   "eta_sample": 0.11572074890136719,
+   "eta_state": 0.059774816036224365,
+   "ari_state_sample": 0.0906103443844,
+   "patient_specific": 0
+  },
+  "pal": {
+   "cells": 59367,
+   "samples": 22,
+   "programs": 858,
+   "mps": 12,
+   "states": 13,
+   "consensus": "2000|25|refined|0.5",
+   "mean_ari": 0.5244419830467779,
+   "eta_sample": 0.1159324049949646,
+   "eta_state": 0.046319007873535156,
+   "ari_state_sample": 0.17278872927766592,
+   "patient_specific": 4
+  },
+  "bassez": {
+   "cells": 65882,
+   "samples": 41,
+   "programs": 1599,
+   "mps": 10,
+   "states": 25,
+   "consensus": "2000|30|refined|0.8",
+   "mean_ari": 0.7408833821554565,
+   "eta_sample": 0.01551908254623413,
+   "eta_state": 0.05848485231399536,
+   "ari_state_sample": 0.03245375246440839,
+   "patient_specific": 3
+  },
+  "hwang": {
+   "cells": 63797,
+   "samples": 37,
+   "programs": 1443,
+   "mps": 19,
+   "states": 14,
+   "consensus": "3000|30|leiden|0.8",
+   "mean_ari": 0.4985925816987702,
+   "eta_sample": 0.052658140659332275,
+   "eta_state": 0.02711540460586548,
+   "ari_state_sample": 0.13729486287157916,
+   "patient_specific": 3
+  },
+  "steele": {
+   "cells": 7034,
+   "samples": 13,
+   "programs": 507,
+   "mps": 10,
+   "states": 13,
+   "consensus": "2000|25|leiden|0.8",
+   "mean_ari": 0.5401354948480087,
+   "eta_sample": 0.07515251636505127,
+   "eta_state": 0.06656086444854736,
+   "ari_state_sample": 0.1281777827786745,
+   "patient_specific": 6
+  }
+ },
+ "pairs": {
+  "Lung": {
+   "disc": "chan",
+   "val": "xing",
+   "n_disc_mps": 11,
+   "n_mps_recovered": 5,
+   "n_disc_states": 13,
+   "n_states_recovered": 6,
+   "index_rank_corr_recovered": 0.8827348295047495,
+   "unique_val_targets": 4
+  },
+  "Breast": {
+   "disc": "pal",
+   "val": "bassez",
+   "n_disc_mps": 12,
+   "n_mps_recovered": 4,
+   "n_disc_states": 13,
+   "n_states_recovered": 7,
+   "index_rank_corr_recovered": 0.2882999880625789,
+   "unique_val_targets": 6
+  },
+  "Pancreas": {
+   "disc": "hwang",
+   "val": "steele",
+   "n_disc_mps": 19,
+   "n_mps_recovered": 1,
+   "n_disc_states": 14,
+   "n_states_recovered": 2,
+   "index_rank_corr_recovered": null,
+   "unique_val_targets": 2
+  }
+ }
+}
