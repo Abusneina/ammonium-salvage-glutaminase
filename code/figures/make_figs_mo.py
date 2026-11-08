@@ -75,7 +75,7 @@ c.scatter(x,h.null_mean*100,marker='o',facecolor='white',edgecolor=BK,s=14,zorde
 c.hlines(h.null_p99*100,x-0.38,x+0.38,color=BK,lw=1.2,ls='--',label='Permutation 99th pct')
 for i,r in h.iterrows(): c.text(i,r.R2*100+0.25,('***' if r.p_holm<0.001 else '*' if r.p_holm<0.05 else 'ns'),ha='center',fontsize=7)
 c.set_xticks(x); c.set_xticklabels(h.gene,fontstyle='italic'); c.set_ylabel('Dependency variance explained\nby lineage (%)'); c.set_ylim(0,7.8); c.legend(frameon=False,loc='upper left',fontsize=6.3)
-save(fig,'Fig2')
+save(fig,'Fig3')
 
 # ===== Fig 3: metabolomics + Stage E
 M=pd.read_csv('out_H2/stageC_metabolomics.csv')
@@ -95,7 +95,7 @@ eb(c,P.HR,0.5,P.HR_lo,P.HR_hi,'D',BK,5.5)
 c.set_yticks(list(y)+[0.5]); c.set_yticklabels([f"{r.type} ({r.endpoint})" for r in e.itertuples()]+['Pooled'],fontsize=6.5); c.get_yticklabels()[-1].set_fontweight('bold')
 c.set_xscale('log'); c.minorticks_off(); c.set_xticks([0.5,0.75,1,1.5,2.5]); c.set_xticklabels(['0.5','0.75','1','1.5','2.5'])
 c.set_xlabel('Hazard ratio per SD of index (95% CI)'); c.set_ylim(-0.3,len(e)+2)
-save(fig,'Fig3')
+save(fig,'Fig4')
 
 # ===== Fig 4: Stage A
 studies=[('chan','Chan'),('xing','Xing'),('pal','Pal'),('bassez','Bassez'),('hwang','Hwang'),('steele','Steele')]
@@ -123,7 +123,7 @@ for i,(tn,key,mk) in enumerate([('Lung','lung','o'),('Breast','breast','s')]):
     a.text(0.03,0.97,f"{tn}: {len(st)} pairs, ρ = {spearmanr(xx,yy)[0]:.2f}",transform=a.transAxes,va='top',fontsize=7)
     lo,hi=a.get_ylim(); a.set_ylim(lo,hi+(hi-lo)*0.25)
     a.set_xlabel('Index of discovery state'); a.set_ylabel('Index of validation state')
-save(fig,'Fig4')
+save(fig,'Fig5')
 
 # ===== Fig 5: Stage B
 L=pd.read_csv('stageB/stageB_line_index.csv').dropna(subset=['bulk_index']); C=pd.read_csv('stageB/stageB_concordance.csv')
@@ -139,5 +139,40 @@ Cv=C.dropna(subset=['spearman']).copy(); Cv['tissue']=pd.Categorical(Cv.tissue,[
 for i,r in enumerate(Cv.itertuples()): mk,fc=TM[r.tissue]; c.scatter(i,r.spearman,s=22,marker=mk,facecolor=fc,edgecolor=BK,lw=0.8,zorder=3)
 c.set_xticks(range(len(Cv))); c.set_xticklabels([f'{r.disc_state}→{r.val_state}' for r in Cv.itertuples()],rotation=60,ha='right',fontsize=6.5)
 c.set_ylabel('Spearman ρ of state shares'); c.set_ylim(-0.3,1.1); c.set_xlabel('Discovery → validation state')
-save(fig,'Fig5')
+save(fig,'FigS1')
 print('done')
+
+# ===== Fig 5: construct validity (post hoc)
+Cc=pd.read_csv('out_review/a_coexpression_spearman.csv',index_col=0)
+Rv=pd.read_csv('out_review/bce_sensitivity.csv').set_index('analysis'); Gt=pd.read_csv('out_review/fg_genotype_overlap_glul.csv').set_index('analysis')
+Bm=pd.read_csv('out_review/h_benchmark_keap1.csv'); nul=pd.read_csv('out_review/d_random_geneset_null.csv').iloc[:,0].values
+fig=plt.figure(figsize=(W,6.4)); gs=fig.add_gridspec(2,2,width_ratios=[1,0.95],height_ratios=[1.15,0.85],wspace=1.15,hspace=0.6)
+a=fig.add_subplot(gs[0,0]); lab(a,'a',-0.32)
+im=a.imshow(Cc.values,cmap='Greys',vmin=-0.2,vmax=0.8)
+a.set_xticks(range(13)); a.set_yticks(range(13)); a.set_xticklabels(Cc.columns,rotation=90,fontstyle='italic',fontsize=6); a.set_yticklabels(Cc.index,fontstyle='italic',fontsize=6)
+a.axhline(5.5,color=BK,lw=1.2); a.axvline(5.5,color=BK,lw=1.2)
+for sp in a.spines.values(): sp.set_visible(True)
+cb=fig.colorbar(im,ax=a,fraction=0.045,pad=0.03); cb.set_label('Spearman ρ',fontsize=7,fontweight='bold'); cb.ax.tick_params(labelsize=6)
+b=fig.add_subplot(gs[:,1]); lab(b,'b',-0.62,1.01); b.axvline(0,color=MG,lw=0.7,ls='--')
+for m,col in ((0.3,VL),(0.2,'#D4D4D4')): b.axvspan(-m,m,color=col,lw=0,zorder=0)
+sdP=pd.read_csv('out_H2/H2_analysis_set.csv').lfc.std(ddof=1); sdG=pd.read_csv('repl/gdsc_analysis_set.csv').lfc.std(ddof=1)
+items=[('Registered index',Rv.loc['Registered index (module means)',['DL_beta','DL_lo','DL_hi']].values/sdP,'D',True),
+ ('REML + Hartung–Knapp',Rv.loc['Registered index (module means)',['REML+HK_beta','REML+HK_lo','REML+HK_hi']].values/sdP,'D',False),
+ ('PC-based index',Rv.loc['PC1 salvage minus PC1 production',['DL_beta','DL_lo','DL_hi']].values/sdP,'o',False),
+ ('GLUL + GLUD1 minus GLS',Rv.loc['GLUL + GLUD1 minus GLS',['DL_beta','DL_lo','DL_hi']].values/sdP,'o',False),
+ ('Adjusted for genotype',Gt.loc['PRISM, lines with WES, adjusted for KEAP1/NFE2L2, STK11, KRAS',['std_beta','std_lo','std_hi']].values,'o',False),
+ ('GLUL alone, PRISM',Gt.loc['PRISM, GLUL alone (all lines)',['std_beta','std_lo','std_hi']].values,'s',True),
+ ('GLUL alone, GDSC2',Gt.loc['GDSC2, GLUL alone',['std_beta','std_lo','std_hi']].values,'s',False),
+ ('KEAP1/NFE2L2 mutation\n(benchmark), PRISM',Bm.iloc[0][['std','std_lo','std_hi']].values.astype(float),'^',True)]
+lo_logo=[Rv.loc[f'Leave out {g}','DL_beta']/sdP for g in Cc.index]
+for i,(l,(e,lo,hi),mk,fl) in enumerate(items):
+    eb(b,e,len(items)-i,lo,hi,mk,BK,4.2,fl)
+b.plot([min(lo_logo),max(lo_logo)],[len(items)+1]*2,color=BK,lw=3,solid_capstyle='butt'); 
+b.set_yticks(list(range(len(items),0,-1))+[len(items)+1]); b.set_yticklabels([x[0] for x in items]+['Leave-one-gene-out\n(range of 13)'],fontsize=6.6)
+b.set_ylim(0.4,len(items)+1.6); b.set_xlim(-0.85,0.5); b.set_xlabel('Effect, SD of response (95% CI)')
+c=fig.add_subplot(gs[1,0]); lab(c,'c',-0.32)
+c.hist(nul/sdP,bins=30,color=LG,edgecolor=BK,lw=0.5); obs=Rv.loc['Registered index (module means)','DL_beta']/sdP
+c.axvline(obs,color=BK,lw=1.5); c.text(obs,c.get_ylim()[1]*0.95,' registered\n index',fontsize=6.5,va='top')
+c.set_xlabel('Slope of random gene-set index\n(SD of response)'); c.set_ylabel('Gene sets (n = 1,000)')
+save(fig,'Fig2')
+print('fig5 done')

@@ -271,12 +271,33 @@ const iRef=c.length;c.push(H1('References for the supplementary methods'));
  'Zhang H, Liu J, Yuan W, et al. Ammonia-induced lysosomal and mitochondrial damage causes cell death of effector CD8+ T cells. Nat Cell Biol. 2024;26:1892-1902. doi:10.1038/s41556-024-01503-x'].forEach(t=>c.push(new Paragraph({spacing:{after:100,line:280},indent:{left:360,hanging:360},children:[new TextRun({text:t,font:FONT,size:19})]})));
 
 const iRefE=c.length;
+// ---- reviewer analyses (post hoc)
+const mN=csv('out_review/i_metabolomics_lineage_n.csv');
+sup.push(cap('Table S12. Cell lines per lineage in the metabolomics analysis'));
+sup.push(tbl(['Lineage','Cell lines'],mN.map(r=>[r.OncotreeLineage||r[Object.keys(r)[0]],r.n||r.count]),[5000,2000]));
+sup.push(note('Solid-tumor models with CCLE metabolomics and DepMap expression, in lineages with at least 10 models (713 models, 17 lineages).'));
+const bc=csv('out_review/bce_sensitivity.csv');
+sup.push(cap('Table S13. Construct-validity and pooling sensitivity analyses for H2 in PRISM (post hoc)'));
+sup.push(tbl(['Exposure','DL slope (95% CI)','p','REML + HK slope (95% CI)','p','I²'],bc.map(r=>[r.analysis,`${f(r.DL_beta)} (${f(r.DL_lo)} to ${f(r.DL_hi)})`,pf(r.DL_p),`${f(r['REML+HK_beta'])} (${f(r['REML+HK_lo'])} to ${f(r['REML+HK_hi'])})`,pf(r['REML+HK_p']),f(r.I2,2)]),[2900,1900,700,1900,700,600]));
+sup.push(note('Slopes are log2 fold change of CB-839 response per SD of the exposure, pooled across 14 lineages. DL DerSimonian–Laird; REML + HK restricted maximum likelihood with Hartung–Knapp adjustment. Module coherence across DepMap models: mean within-module Spearman ρ 0.12 (production, Cronbach α 0.45) and 0.08 (salvage, α 0.35); between modules 0.07. Random gene-set null (1,000 draws): 95% range of slopes −0.189 to 0.226; 60% of draws had an absolute slope at least as large as the registered index. The NRF2 target-gene score was the mean of standardized NQO1, AKR1C1, AKR1C2, AKR1C3, GCLM, GCLC, TXNRD1, SRXN1, G6PD, PGD, TALDO1 and ME1.'));
+const gt=csv('out_review/fg_genotype_overlap_glul.csv'),bmk=csv('out_review/h_benchmark_keap1.csv'),gv=csv('out_review/f_index_vs_genotype.csv');
+sup.push(cap('Table S14. Genotype adjustment, GLUL alone, screen overlap and the KEAP1/NFE2L2 benchmark (post hoc)'));
+sup.push(tbl(['Analysis','Lines (lineages)','Slope (95% CI)','p','Slope in SD of response (95% CI)'],
+ gt.map(r=>[r.analysis,`${r.n} (${r.lineages})`,`${f(r.beta)} (${f(r.lo)} to ${f(r.hi)})`,pf(r.p),`${f(r.std_beta)} (${f(r.std_lo)} to ${f(r.std_hi)})`]).concat(
+ bmk.map(r=>[r.effect,`${r.n_mut} mutant`,`${f(r.beta)} (SE ${f(r.se)})`,'',`${f(r.std)} (${f(r.std_lo)} to ${f(r.std_hi)})`])),[3600,1200,1700,700,1800]));
+sup.push(note(`Genotypes from Sanger whole-exome variant calls mapped to DepMap identifiers (261 of 358 PRISM lines): KEAP1 or NFE2L2 protein-altering variants, STK11 protein-altering variants and KRAS G12, G13 or Q61 variants. Correlation of the index with genotype: ${gv.map(r=>`${r.genotype} ρ = ${f(r.rho,2)} (${r.n_mut} mutant; Mann–Whitney p = ${pf(r.p_mw)})`).join('; ')}. CB-839 response in the 153 lines shared by PRISM and GDSC2: Spearman ρ = 0.21 (p = 0.008).`));
+const iFig=sup.length;
+sup.push(cap('Fig. S1 Projection of cell lines onto tumor states (Stage B, Amendment 1.8; descriptive)'));
+{const img=fs.readFileSync('fig_mo/FigS1.png');const w=img.readUInt32BE(16),h=img.readUInt32BE(20);const W=560,H=Math.round(W*h/w);
+ sup.push(new Paragraph({alignment:AlignmentType.CENTER,children:[new D.ImageRun({type:'png',data:img,transformation:{width:W,height:H},altText:{name:'FigS1',title:'Fig. S1',description:'Cell-line projection'}})]}));}
+sup.push(note('(a) Mean single-cell index per cell line against the bulk index in lung (filled circles), breast (open squares) and pancreatic (gray triangles) lines (ρ = 0.55, 62 lines). (b) Spearman correlation across lines between the share of cells assigned to each discovery state and to its matched validation state, for the ten pairs with variable shares (median 0.40). The mapping-quality criterion flagged all 63 lines, and five pairs could not be evaluated; in 44 lines with CB-839 response, neither the single-cell index (slope 0.200; 95% CI −0.101 to 0.502) nor the bulk index (0.005; 95% CI −0.300 to 0.310) was associated with response.'));
+
 const T=n=>new Paragraph({spacing:{after:60},children:[new TextRun({text:n,font:FONT,size:21})]});
 const head=[new Paragraph({spacing:{after:120},children:[new TextRun({text:'Online Resource 1',font:FONT,size:30,bold:true})]}),
- T('Article title: A transcriptional ammonium salvage index does not predict response to glutaminase inhibition across cancers: a pre-registered computational study'),
+ T('Article title: A transcriptional ammonium salvage index does not predict response to glutaminase inhibition in cancer cell-line screens: a pre-registered computational study'),
  T('Journal: Medical Oncology'),T('Author: Abdelmuhsen M. Abusneina, Department of Molecular Diagnostics, Faculty of Biomedical Sciences, University of Benghazi, Benghazi, Libya'),
  T('Corresponding author e-mail: [institutional e-mail]'),
- T('Contents: supplementary methods, deviations from the registered plan, Supplementary Tables S1 to S11, and references cited in this file.')];
+ T('Contents: supplementary methods, deviations from the registered plan, Supplementary Tables S1 to S14, Supplementary Fig. S1, and references cited in this file.')];
 const body=[...head,...c.slice(iM,iR),...c.slice(iD,iX),new Paragraph({heading:HeadingLevel.HEADING_1,children:[new TextRun({text:'Supplementary tables'})]}),...sup,...c.slice(iRef,iRefE)];
 c.length=0; body.forEach(x=>c.push(x));
 const doc=new Document({styles:{default:{document:{run:{font:FONT,size:21}}},paragraphStyles:[
