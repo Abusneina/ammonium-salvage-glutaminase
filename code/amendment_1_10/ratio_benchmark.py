@@ -2,6 +2,7 @@
 
     python3 -I ratio_benchmark.py gdsc2 DTRACE_DATA OUT     # post hoc extension (Amendment 1.7 set)
     python3 -I ratio_benchmark.py prism DEPMAP_26Q3 OUT     # registered arm (protocol v1.2)
+    python3 -I ratio_benchmark.py prism_idx EXTRACT_DIR OUT   # registered arm from browser-extracted inputs
     python3 -I ratio_benchmark.py precision OUT              # exclusion line counts, no data needed
 
 Each screen run first refits the registered index and stops unless it reproduces the
@@ -54,6 +55,21 @@ def prism_set(data):
     return d
 
 
+def prism_idx_set(data):
+    """Same as prism_set, from inputs extracted from DepMap 26Q3 / PRISM 24Q2 in the browser:
+    idx.csv (salvage_index, GLUL, ratio already standardized across all expression models as in stageC_H2),
+    model_subset.csv (ModelID, OncotreeLineage, OnboardedMedia), prism_cb839.csv, growth.csv (Amendment 1.1 rule)."""
+    M = pd.read_csv(f"{data}/model_subset.csv"); M = M[M.OncotreeLineage != "Fibroblast"]
+    idx = pd.read_csv(f"{data}/idx.csv").set_index("ModelID")
+    P = pd.read_csv(f"{data}/prism_cb839.csv").set_index("ModelID"); G = pd.read_csv(f"{data}/growth.csv").set_index("ModelID")
+    d = (M.set_index("ModelID")[["OncotreeLineage", "OnboardedMedia"]]
+         .rename(columns={"OncotreeLineage": "Lineage", "OnboardedMedia": "MediumID"})
+         .join(idx).join(P).join(G, how="left").dropna(subset=["lfc", "salvage_index", "growth"]))
+    d = d[d.groupby("Lineage")["lfc"].transform("size") >= H.MIN_LINES].copy()
+    d["MediumID"] = d["MediumID"].fillna("missing"); d["growth_z"] = z(d["growth"])
+    return d
+
+
 def fit(d, exposure):
     """Registered H2 form: per-lineage slopes (growth; medium within lineage if >1) pooled by DerSimonian-Laird."""
     per = []
@@ -77,7 +93,8 @@ def fit(d, exposure):
 
 
 def screen(which, data, out):
-    d = gdsc2_set(data) if which == "gdsc2" else prism_set(data)
+    d = {"gdsc2": gdsc2_set, "prism": prism_set, "prism_idx": prism_idx_set}[which](data)
+    which = "prism" if which == "prism_idx" else which
     print(f"[{which}] analysis set: {len(d)} lines, {d.Lineage.nunique()} lineages", flush=True)
     ri, _ = fit(d, "salvage_index")
     rb, rs = REF[which]
