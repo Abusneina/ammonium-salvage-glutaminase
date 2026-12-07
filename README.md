@@ -2,7 +2,7 @@
 
 Code, results and submission files for: *A transcriptional ammonium salvage index does not predict response to glutaminase inhibition in cancer cell-line screens: a pre-registered computational study* (A. M. Abusneina).
 
-- Registration: https://osf.io/rtksx (protocol v1.2, Amendments 1 to 1.9). Amendments 1 to 1.6 were entered on that record before the analyses they govern; Amendments 1.7, 1.8 and 1.9 were written before their analyses (5 November 2026, 5 November 2026 and 6 December 2026) and entered retrospectively on 6 December 2026, as the registration update states. All amendment documents are in `registration/`.
+- Registration: https://osf.io/rtksx (protocol v1.2, Amendments 1 to 1.10). Amendments 1 to 1.6 were entered on that record before the analyses they govern; Amendments 1.7, 1.8 and 1.9 were written before their analyses (5 November 2026, 5 November 2026 and 6 December 2026) and entered retrospectively on 6 December 2026, as the registration update states. Amendment 1.10 (7 December 2026) was registered before its analyses; it restores the GLS:GLUL arm of the registered H2 benchmark and adds a post hoc precision calculation (`code/amendment_1_10/`, `results/amendment_1_10/`). All amendment documents are in `registration/`.
 - Raw data are public and not redistributed here (see the manuscript's Data availability statement).
 
 ## Layout
